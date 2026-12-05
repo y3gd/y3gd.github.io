@@ -221,3 +221,101 @@ footer {
         text-align: center;
     }
 }
+/* LỚP PHỦ MỜ NỀN KHI MỞ POP-UP */
+.modal-overlay {
+    display: none; /* Mặc định ẩn */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+}
+
+/* KHUNG BẢNG NỔI (POP-UP) */
+.modal-box {
+    background: #ffffff;
+    border: 1px solid #080808;
+    width: 90%;
+    max-width: 550px;
+    padding: 36px;
+    position: relative;
+    box-shadow: 10px 10px 0px #080808; /* Đổ bóng cứng sắc nét */
+    animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #080808;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    font-family: var(--font-gothic);
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+.close-btn {
+    background: none;
+    border: 1px solid #080808;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-btn:hover {
+    background: #080808;
+    color: #ffffff;
+}
+
+.modal-body {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #222222;
+}
+.sigil-bg {
+    /* Các thuộc tính vị trí cũ của bạn giữ nguyên... */
+    
+    /* Chặn kéo thả, bôi đen và click chuột vào ảnh */
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+/* KHUNG CHỨA ẢNH TRUNG TÂM */
+.hero {
+    position: relative;
+    min-height: 75vh; /* Tạo không gian thoáng giữa header và footer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* ĐỊNH DẠNG CHO ẢNH MAIN.PNG */
+.sigil-bg {
+    width: 100%;
+    max-width: 480px;   /* Chiều rộng tối đa của ảnh (tăng/giảm tùy ý) */
+    max-height: 68vh;   /* Giới hạn chiều cao để ảnh không chạm footer */
+    object-fit: contain;/* Giữ nguyên tỉ lệ ảnh gốc, không bị méo */
+    display: block;
+    
+    /* Khóa thao tác chuột phải, kéo thả và bôi đen */
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
