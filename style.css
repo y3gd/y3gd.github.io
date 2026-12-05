@@ -1,35 +1,3 @@
-
-@font-face {
-    font-family: 'Kyrilla';
-    src: url('KyrillaSansSerif-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Kyrilla';
-    src: url('KyrillaSansSerif-Black.ttf') format('truetype');
-    font-weight: 900;
-    font-style: normal;
-    font-display: swap;
-}
-
-
-:root {
-    --bg-color: #ffffff;
-    --text-color: #080808;
-    --border-color: #111111;
-}
-
-body {
-    font-family: 'Kyrilla', sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    margin: 0;
-    padding: 0;
-}
-
 /* =========================================
    1. KHAI BÁO FONT CHỮ KYRILLA
    ========================================= */
@@ -132,38 +100,31 @@ nav a:hover {
 }
 
 /* =========================================
-   5. KHU VỰC TRUNG TÂM & HỌA TIẾT SVG (HERO)
+   5. KHU VỰC TRUNG TÂM & ẢNH MAIN.PNG (HERO)
    ========================================= */
 .hero {
+    position: relative;
+    min-height: 75vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     text-align: center;
-    padding: 80px 0;
-    min-height: 75vh;
+    padding: 40px 20px;
     border-bottom: 1px solid var(--border-color);
 }
 
 .sigil-bg {
     width: 100%;
-    max-width: 680px;
-    height: auto;
-    margin-bottom: 32px;
-}
-
-.hero h1 {
-    font-size: clamp(2.2rem, 5vw, 4rem);
-    font-weight: 900;
-    letter-spacing: -0.03em;
-    line-height: 1.1;
-    margin-bottom: 16px;
-}
-
-.hero p {
-    max-width: 540px;
-    font-size: 1rem;
-    color: var(--muted-color);
+    max-width: 480px;
+    max-height: 68vh;
+    object-fit: contain;
+    display: block;
+    
+    /* Khóa thao tác chuột phải, kéo thả và bôi đen */
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
 }
 
 /* =========================================
@@ -199,7 +160,77 @@ footer {
 }
 
 /* =========================================
-   8. TƯƠNG THÍCH ĐIỆN THOẠI (RESPONSIVE)
+   8. BẢNG NỔI POP-UP (MODAL)
+   ========================================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-box {
+    background: #ffffff;
+    border: 1px solid #080808;
+    width: 90%;
+    max-width: 550px;
+    padding: 36px;
+    position: relative;
+    box-shadow: 10px 10px 0px #080808;
+    animation: popIn 0.2s ease-out;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #080808;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    font-family: 'Kyrilla', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.close-btn {
+    background: none;
+    border: 1px solid #080808;
+    font-family: monospace;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-btn:hover {
+    background: #080808;
+    color: #ffffff;
+}
+
+.modal-body {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #222222;
+}
+
+/* =========================================
+   9. TƯƠNG THÍCH ĐIỆN THOẠI (RESPONSIVE)
    ========================================= */
 @media (max-width: 600px) {
     header {
@@ -220,102 +251,4 @@ footer {
         gap: 12px;
         text-align: center;
     }
-}
-/* LỚP PHỦ MỜ NỀN KHI MỞ POP-UP */
-.modal-overlay {
-    display: none; /* Mặc định ẩn */
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(4px);
-    z-index: 999;
-    justify-content: center;
-    align-items: center;
-}
-
-/* KHUNG BẢNG NỔI (POP-UP) */
-.modal-box {
-    background: #ffffff;
-    border: 1px solid #080808;
-    width: 90%;
-    max-width: 550px;
-    padding: 36px;
-    position: relative;
-    box-shadow: 10px 10px 0px #080808; /* Đổ bóng cứng sắc nét */
-    animation: popIn 0.2s ease-out;
-}
-
-@keyframes popIn {
-    from { transform: scale(0.95); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-}
-
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #080808;
-    padding-bottom: 16px;
-    margin-bottom: 20px;
-}
-
-.modal-title {
-    font-family: var(--font-gothic);
-    font-size: 2rem;
-    letter-spacing: 1px;
-}
-
-.close-btn {
-    background: none;
-    border: 1px solid #080808;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    padding: 4px 10px;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.close-btn:hover {
-    background: #080808;
-    color: #ffffff;
-}
-
-.modal-body {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #222222;
-}
-.sigil-bg {
-    /* Các thuộc tính vị trí cũ của bạn giữ nguyên... */
-    
-    /* Chặn kéo thả, bôi đen và click chuột vào ảnh */
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-drag: none;
-}
-/* KHUNG CHỨA ẢNH TRUNG TÂM */
-.hero {
-    position: relative;
-    min-height: 75vh; /* Tạo không gian thoáng giữa header và footer */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 40px 20px;
-}
-
-/* ĐỊNH DẠNG CHO ẢNH MAIN.PNG */
-.sigil-bg {
-    width: 100%;
-    max-width: 480px;   /* Chiều rộng tối đa của ảnh (tăng/giảm tùy ý) */
-    max-height: 68vh;   /* Giới hạn chiều cao để ảnh không chạm footer */
-    object-fit: contain;/* Giữ nguyên tỉ lệ ảnh gốc, không bị méo */
-    display: block;
-    
-    /* Khóa thao tác chuột phải, kéo thả và bôi đen */
-    pointer-events: none;
-    user-select: none;
-    -webkit-user-drag: none;
 }
