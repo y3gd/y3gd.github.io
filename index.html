@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERSIGILISM // ARCHIVE</title>
+    
+    <!-- Tải thêm font Inter & Space Mono từ Google Fonts cho các đoạn văn bản phụ và số hiệu -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <style>
+        /* KHAI BÁO FONT KYRILLA */
+        /* Bạn hãy tải font Kyrilla và đặt file cùng thư mục với index.html */
+        @font-face {
+            font-family: 'Kyrilla';
+            src: url('Kyrilla.woff2') format('woff2'),
+                 url('Kyrilla.woff') format('woff'),
+                 url('Kyrilla.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #080808;
+            --border-color: #111111;
+            --muted-color: #666666;
+            /* Dự phòng font UnifrakturMaguntia nếu chưa có file Kyrilla */
+            --font-gothic: 'Kyrilla', 'UnifrakturMaguntia', serif;
+            --font-mono: 'Space Mono', monospace;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Lưới kỹ thuật tinh tế tạo cảm giác sạch sẽ, hiện đại */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            border-left: 1px solid rgba(0, 0, 0, 0.08);
+            border-right: 1px solid rgba(0, 0, 0, 0.08);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* HEADER */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-family: var(--font-gothic);
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        nav a {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-color);
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--text-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION & CYBERSIGILISM ART */
+        .hero {
+            position: relative;
+            padding: 100px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Họa tiết Cybersigilism nằm chìm phía sau chữ */
+        .sigil-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            max-width: 750px;
+            height: auto;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .hero-meta {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            z-index: 1;
+            background: var(--bg-color);
+            padding: 2px 10px;
+        }
+
+        h1 {
+            font-family: var(--font-gothic);
+            font-size: clamp(3.5rem, 9vw, 7.5rem);
+            font-weight: normal;
+            line-height: 1.05;
+            letter-spacing: 3px;
+            z-index: 1;
+            margin-bottom: 24px;
+        }
+
+        .hero-desc {
+            max-width: 480px;
+            font-size: 0.95rem;
+            color: var(--muted-color);
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 8px 16px;
+            backdrop-filter: blur(2px);
+        }
+
+        /* DANH MỤC / GRID SẠCH SẼ */
+        .grid-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .grid-item {
+            padding: 40px 28px;
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: background-color 0.25s ease, color 0.25s ease;
+            cursor: pointer;
+        }
+
+        .grid-item:last-child {
+            border-right: none;
+        }
+
+        /* Hiệu ứng đảo ngược màu đen/trắng khi di chuột */
+        .grid-item:hover {
+            background-color: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        .grid-item:hover .item-desc {
+            color: #cccccc;
+        }
+
+        .item-index {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .item-title {
+            font-family: var(--font-gothic);
+            font-size: 2.2rem;
+            font-weight: normal;
+            margin-bottom: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: var(--muted-color);
+            transition: color 0.25s ease;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 28px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .sigil-divider {
+            width: 120px;
+            height: 24px;
+        }
+
+        /* RESPONSIVE CHO ĐIỆN THOẠI */
+        @media (max-width: 768px) {
+            .grid-section {
+                grid-template-columns: 1fr;
+            }
+            .grid-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+            .grid-item:last-child {
+                border-bottom: none;
+            }
+            header, footer {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <a href="#" class="logo">Kyrilla.sys</a>
+            <nav>
+                <ul>
+                    <li><a href="#archive">[01] Archive</a></li>
+                    <li><a href="#sigils">[02] Sigils</a></li>
+                    <li><a href="#manifesto">[03] Manifesto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- MAIN HERO -->
+        <main>
+            <section class="hero">
+                <!-- HỌA TIẾT CYBERSIGILISM SVG -->
+                <svg class="sigil-bg" viewBox="0 0 800 320" fill="none" xmlns="http://w3.org">
+                    <!-- Trục đối xứng trung tâm sắc nhọn -->
+                    <path d="M400 10 L405 120 L400 310 L395 120 Z" fill="#080808"/>
+                    <path d="M400 50 C410 110, 410 210, 400 270 C390 210, 390 110, 400 50 Z" stroke="#080808" stroke-width="1"/>
+                    
+                    <!-- Cánh / Gai vươn sang hai bên kiểu Cybersigilism -->
+                    <path d="M400 140 C340 120, 260 60, 120 90 C220 95, 310 135, 380 155" stroke="#080808" stroke-width="1.2"/>
+                    <path d="M400 140 C460 120, 540 60, 680 90 C580 95, 490 135, 420 155" stroke="#080808" stroke-width="1.2"/>
+                    
+                    <!-- Nhánh gai phụ mảnh và sắc -->
+                    <path d="M350 130 C290 160, 210 220, 80 210 C190 195, 280 155, 365 145" stroke="#080808" stroke-width="0.9"/>
+                    <path d="M450 130 C510 160, 590 220, 720 210 C610 195, 520 155, 435 145" stroke="#080808" stroke-width="0.9"/>
+
+                    <!-- Đường cắt ngang thanh mảnh -->
+                    <path d="M40 160 Q 220 145, 400 160 T 760 160" stroke="#080808" stroke-width="0.75"/>
+                    
+                    <!-- Các gai nhỏ đan chéo -->
+                    <path d="M310 110 C290 80, 270 50, 240 30 C265 60, 285 90, 300 115" stroke="#080808" stroke-width="0.8"/>
+                    <path d="M490 110 C510 80, 530 50, 560 30 C535 60, 515 90, 500 115" stroke="#080808" stroke-width="0.8"/>
+                    
+                    <path d="M320 175 C295 210, 275 245, 255 275 C280 240, 300 205, 315 180" stroke="#080808" stroke-width="0.8"/>
+                    <path d="M480 175 C505 210, 525 245, 545 275 C520 240, 500 205, 485 180" stroke="#080808" stroke-width="0.8"/>
+
+                    <!-- Vòng tròn mảnh tâm điểm -->
