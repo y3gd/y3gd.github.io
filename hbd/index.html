@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>25 / 05 / 2027</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="scene">
+        <!-- Lớp nội dung bí mật nằm dưới mây -->
+        <section class="reveal-layer">
+            <span class="reveal-label">SAVE THE DATE</span>
+            <h1 class="special-date">25/5/2027</h1>
+            <p class="reveal-sub">Chúc mừng sinh nhật</p>
+        </section>
+
+        <!-- Hai tầng mây che phủ -->
+        <div class="clouds-container">
+            <!-- Đám mây bên trái -->
+            <div class="cloud-group cloud-left">
+                <svg viewBox="0 0 800 600" preserveAspectRatio="none">
+                    <path d="M-100,-50 L520,-50 C560,20 500,110 550,180 C610,260 530,360 570,440 C600,510 510,580 480,650 L-100,650 Z" fill="#ffffff" opacity="0.96"/>
+                    <path d="M-100,-50 L450,-50 C490,40 420,140 480,230 C540,320 440,420 490,510 C520,570 430,620 400,650 L-100,650 Z" fill="#f1f5f9" opacity="0.9"/>
+                </svg>
+            </div>
+
+            <!-- Đám mây bên phải -->
+            <div class="cloud-group cloud-right">
+                <svg viewBox="0 0 800 600" preserveAspectRatio="none">
+                    <path d="M900,-50 L280,-50 C240,30 310,130 250,210 C190,290 280,390 230,470 C200,530 290,590 320,650 L900,650 Z" fill="#ffffff" opacity="0.96"/>
+                    <path d="M900,-50 L350,-50 C310,50 380,150 320,240 C260,330 360,430 310,520 C280,580 370,620 400,650 L900,650 Z" fill="#f1f5f9" opacity="0.9"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Lớp chữ mở đầu & nút bấm nằm trên cùng -->
+        <div class="intro-overlay">
+            <p class="intro-text">today is a special day</p>
+            <button id="open-btn" class="open-btn">Mở ra</button>
+        </div>
+    </main>
+
+    <script src="https://jsdelivr.net"></script>
+    <script src="script.js"></script>
+</body>
+</html>
