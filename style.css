@@ -38,6 +38,7 @@ body {
     color: var(--text-color);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 }
 
 a {
@@ -68,19 +69,7 @@ header {
     font-weight: 900;
     letter-spacing: -0.04em;
     text-transform: lowercase;
-}
-
-@keyframes cyberFlicker {
-    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-        opacity: 1;
-    }
-    20%, 24%, 55% {
-        opacity: 0.2;
-    }
-}
-
-.logo:hover {
-    animation: cyberFlicker 0.8s linear infinite;
+    display: inline-block;
 }
 
 nav ul {
@@ -112,15 +101,6 @@ nav a:hover {
     border-bottom: 1px solid var(--border-color);
 }
 
-@keyframes floatSigil {
-    0%, 100% {
-        transform: translateY(0px);
-    }
-    50% {
-        transform: translateY(-12px);
-    }
-}
-
 .sigil-bg {
     height: 95%;
     width: auto;
@@ -130,7 +110,7 @@ nav a:hover {
     pointer-events: none;
     user-select: none;
     -webkit-user-drag: none;
-    animation: floatSigil 4s ease-in-out infinite;
+    will-change: transform, opacity;
 }
 
 section {
@@ -181,12 +161,7 @@ footer {
     padding: 36px;
     position: relative;
     box-shadow: 10px 10px 0px #080808;
-    animation: popIn 0.2s ease-out;
-}
-
-@keyframes popIn {
-    from { transform: scale(0.95); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+    will-change: transform, opacity;
 }
 
 .modal-header {
@@ -212,7 +187,6 @@ footer {
     font-size: 0.85rem;
     padding: 4px 10px;
     cursor: pointer;
-    transition: 0.2s;
     transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;
 }
 
