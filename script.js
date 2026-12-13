@@ -81,3 +81,36 @@ tl.from("header", { y: -30, opacity: 0, duration: 0.8, ease: "power3.out" })
           });
       }
   }, "-=0.6");
+
+  const starChars = ['+', '*', '✦', '✧', '·', '.', '˚', '×'];
+const skies = document.querySelectorAll('.ascii-sky');
+
+skies.forEach(sky => {
+    for (let i = 0; i < 45; i++) {
+        const star = document.createElement('span');
+        star.classList.add('ascii-star');
+        star.textContent = starChars[Math.floor(Math.random() * starChars.length)];
+
+        star.style.left = `${Math.random() * 88 + 6}%`;
+        star.style.top = `${Math.random() * 96 + 2}%`;
+        star.style.fontSize = `${Math.random() * 9 + 10}px`;
+
+        sky.appendChild(star);
+
+        gsap.fromTo(star,
+            {
+                opacity: Math.random() * 0.15,
+                scale: 0.7
+            },
+            {
+                opacity: Math.random() * 0.65 + 0.35,
+                scale: 1.15,
+                duration: Math.random() * 1.8 + 0.8,
+                delay: Math.random() * 2,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            }
+        );
+    }
+});

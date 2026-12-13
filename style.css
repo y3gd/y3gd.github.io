@@ -226,3 +226,36 @@ footer {
         text-align: center;
     }
 }
+
+.ascii-sky {
+    position: fixed;
+    top: 0;
+    height: 100vh;
+    width: calc((100vw - 1100px) / 2);
+    pointer-events: none;
+    user-select: none;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.left-sky {
+    left: 0;
+}
+
+.right-sky {
+    right: 0;
+}
+
+.ascii-star {
+    position: absolute;
+    font-family: monospace;
+    color: var(--text-color);
+    line-height: 1;
+    will-change: opacity, transform;
+}
+
+@media (max-width: 1180px) {
+    .ascii-sky {
+        display: none;
+    }
+}
