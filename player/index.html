@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Video Drive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Thanh bên trái: Cây thư mục kiểu Drive -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <button id="pick-folder-btn" class="pick-btn">+ Chọn Thư Mục Gốc</button>
+            </div>
+            <div id="tree-container" class="tree-container">
+                <p class="empty-hint">Bấm nút phía trên để mở thư mục chứa video của bạn.</p>
+            </div>
+        </aside>
+
+        <!-- Khu vực chính bên phải: Trình phát video -->
+        <main class="player-area">
+            <header class="player-header">
+                <span id="current-path" class="current-path">Chưa chọn video nào</span>
+            </header>
+            <div class="video-wrapper">
+                <video id="video-player" controls playsinline></video>
+                <div id="player-placeholder" class="player-placeholder">
+                    Chọn một video ở danh sách bên trái để phát
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
